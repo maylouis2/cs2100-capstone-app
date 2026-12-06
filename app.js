@@ -12,15 +12,15 @@ let tvsync = [];
 
 console.log("app.js loading");
 //fetch() api
-fetch("https://api.tvmaze.com/search/shows?q=spider-man")
+fetch("https://api.tvmaze.com/search/shows?q=SEARCH_TERM")
 .then(response => response.json())
 .then(data => {
    tvsync = data;
-   displayShows(tvsync);
+   displayShows(tvsync);                    
 })
 .catch(error => console.error(error));
 
-function displayShow(shows) {
+function displayShow(tvsync) {
       let collection =
         document.getElementById("showFeature");
     if (!collection) {
