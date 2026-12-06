@@ -12,7 +12,7 @@ let tvsync = [];
 
 console.log("app.js loading");
 //fetch() api
-fetch("https://api.tvmaze.com/search/shows?q=SEARCH_TERM")
+fetch("https://api.tvmaze.com/search/shows?q=all")
 .then(response => response.json())
 .then(data => {
    tvsync = data;
@@ -45,5 +45,8 @@ function displayShow(tvsync) {
 
 
     }
+
+
+
 }
 
