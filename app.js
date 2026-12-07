@@ -88,6 +88,30 @@ const contactForm =
 
                         valid = false;
                     }
+                    if (
+                        !email.value.includes("@")
+                    ) {
+
+                        document.getElementById(
+                            "emailError"
+                        ).textContent =
+                            "Please enter a valid email.";
+
+                        valid = false;
+                    }
+
+                    if (
+                        favoriteShow.value.trim() === ""
+                    ) {
+
+                        document.getElementById(
+                            "showError"
+                        ).textContent =
+                            "Favorite show is required.";
+
+                        valid = false;
+                    }
+
 
 
 
