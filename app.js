@@ -83,6 +83,53 @@ function createShowCard(show, imageSize = 200) {
 
     return card;
 }
+function displayFeaturedShows() {
+
+    const container =
+        document.getElementById("showFeature");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const randomIndex =
+        Math.floor(
+            Math.random() * tvsync.length
+        );
+
+    const featured =
+        tvsync[randomIndex];
+
+    container.appendChild(
+        createShowCard(featured)
+    );
+}
+function displayLatestShows() {
+
+    const container =
+        document.getElementById("latestShows");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    tvsync.slice(0, 5)
+        .forEach(show => {
+
+            container.appendChild(
+                createShowCard(show, 120)
+            );
+        });
+}
+function displayTopFavorites() {
+
+    const container =
+        document.getElementById("topShows");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+}  
 
 function displaySearchResults(shows) {
 
@@ -102,8 +149,6 @@ function displaySearchResults(shows) {
         );
     });
 }
-
-
 document.addEventListener (
     "DOMContentLoaded",
     () => {
