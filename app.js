@@ -47,6 +47,24 @@ document.addEventListener {
 
 }
 
+function createShowCard(show, imageSize = 200) {
+    
+    const card = 
+    document.createElement("section");
+    if (show.image) {
+
+        const img =
+            document.createElement("img");
+
+        img.src = show.image;
+        img.alt = show.name;
+        img.width = imageSize;
+
+        card.appendChild(img);
+    }
+
+}
+
 function displaySearchResults(shows) {
 
     const container =
@@ -58,6 +76,14 @@ function displaySearchResults(shows) {
         "<p>No shows found.</p>";
         return;
     }
+    shows.forEach(show => {
+
+        container.appendChild(
+            createShowCard(show)
+        );
+    });
+}
+
 
 
 
