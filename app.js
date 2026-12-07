@@ -46,6 +46,18 @@ async function displayShows(tvsync) {
 document.addEventListener {
 
 }
+async function filterShows() {
+    const searchText =
+        document.getElementById("searchBar").value;
+    try {
+        const response =
+            await fetch(
+                `https://api.tvmaze.com/search/shows?q=${searchText}`
+            );
+
+        const data =
+            await response.json();
+
 const contactForm =
 
     document.getElementById(
@@ -113,7 +125,7 @@ const contactForm =
                     "Favorite show is required.";
                 valid = false;
             }
-            
+
             let text;
 
             if (valid) {
