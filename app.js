@@ -57,6 +57,26 @@ async function filterShows() {
 
         const data =
             await response.json();
+            
+        const shows = data.map(item => {
+
+            let image;
+
+            if (item.show.image) {
+                image = item.show.image.medium;
+            } else {
+                image = "";
+            }
+            return new Show(
+                item.show.id,
+                item.show.name,
+                item.show.genres,
+                item.show.rating.average || 0,
+                image
+            );
+        });
+     
+
 
 const contactForm =
 
