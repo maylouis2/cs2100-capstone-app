@@ -77,6 +77,17 @@ const contactForm =
                     document.getElementById(
                         "showError"
                     ).textContent = "";
+                     if (
+                        name.value.trim().length < 2
+                    ) {
+
+                        document.getElementById(
+                            "nameError"
+                        ).textContent =
+                            "Name must be at least 2 characters.";
+
+                        valid = false;
+                    }
 
 
 
