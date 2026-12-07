@@ -110,11 +110,4 @@ const contactForm =
                             "Favorite show is required.";
 
                         valid = false;
-                    }
-
-
-
-
-
-
-
+                    
