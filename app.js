@@ -68,6 +68,16 @@ const contactForm =
                         document.getElementById(
                             "favoriteShow"
                         );
+                         document.getElementById(
+                        "nameError"
+                    ).textContent = "";
+                    document.getElementById(
+                        "emailError"
+                    ).textContent = "";
+                    document.getElementById(
+                        "showError"
+                    ).textContent = "";
+
 
 
 
