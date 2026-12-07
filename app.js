@@ -50,14 +50,24 @@ const contactForm =
             document.getElementById(
                 "contactForm"
             );
-
         if (contactForm) {
-
             contactForm.addEventListener(
                 "submit",
                 function (e) {
-
                     e.preventDefault();
+                    let valid = true;
+                    const name =
+                        document.getElementById(
+                            "name"
+                        );
+                    const email =
+                        document.getElementById(
+                            "email"
+                        );
+                    const favoriteShow =
+                        document.getElementById(
+                            "favoriteShow"
+                        );
 
 
 
