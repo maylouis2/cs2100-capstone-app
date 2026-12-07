@@ -43,12 +43,8 @@ async function displayShows(tvsync) {
 }
 
 
-document.addEventListener {
-
-}
-
 function createShowCard(show, imageSize = 200) {
-    
+
     const card = 
     document.createElement("section");
     if (show.image) {
@@ -62,7 +58,30 @@ function createShowCard(show, imageSize = 200) {
 
         card.appendChild(img);
     }
+     const title =
+        document.createElement("h3");
 
+    title.textContent = show.name;
+
+    const genres =
+        document.createElement("p");
+
+    genres.textContent =
+        "Genres: " +
+        show.genres.join(", ");
+
+    const rating =
+        document.createElement("p");
+
+    rating.textContent =
+        "Rating: " +
+        show.rating;
+
+    card.appendChild(title);
+    card.appendChild(genres);
+    card.appendChild(rating);
+
+    return card;
 }
 
 function displaySearchResults(shows) {
@@ -85,6 +104,52 @@ function displaySearchResults(shows) {
 }
 
 
+document.addEventListener (
+    "DOMContentLoaded",
+    () => {
+
+        displayShows();
+
+        const searchBar =
+            document.getElementById(
+                "searchBar"
+            );
+        const searchButton =
+            document.getElementById(
+                "searchButton"
+            );
+        const genreSelect =
+            document.getElementById(
+                "genreSelect"
+            );
+        const sortSelect =
+            document.getElementById(
+                "sortSelect"
+            );
+        if (searchBar) {
+            searchBar.addEventListener(
+                "input",
+                filterShows
+            );
+        }
+        if (searchButton) {
+            searchButton.addEventListener(
+                "click",
+                filterShows
+            );
+        }
+        if (genreSelect) {
+            genreSelect.addEventListener(
+                "change",
+                filterShows
+            );
+        }
+         if (sortSelect) {
+
+            sortSelect.addEventListener(
+                "change"
+            );
+        }
 
 
 
@@ -117,7 +182,7 @@ async function filterShows() {
                 image
             );
         });
-    
+        displaySearchResults(shows);
     } catch (error) {
        console.error(error);
     }
@@ -210,4 +275,6 @@ const contactForm =
 
     ); 
 
-} 
+}
+    }
+);
