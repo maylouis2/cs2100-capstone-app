@@ -18,7 +18,7 @@ async function displayShows(tvsync) {
 
         const data = await response.json();
 
-        tvsync = data.map(item => 
+        tvsync = data.map(item => {
             let image; 
             if(item.image) {
                 image = item.image.medium;
@@ -34,20 +34,14 @@ async function displayShows(tvsync) {
             );
     });
 
-    displayLatestShows()
-
-
-//fetch() api
-
-.then(response => response.json())
-.then(data => {
-   tvsync = data;
-   displayShows(tvsync);                    
-})
-.catch(error => console.error(error));
-
-
-
-
+    displayLatestShows();
+    displayTopFavorites();
+    displayFeaturedShows();
+} catch (error) {
+    console.error(error);
 }
+}
+
+
+
 
