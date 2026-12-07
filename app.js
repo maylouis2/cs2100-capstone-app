@@ -47,67 +47,88 @@ document.addEventListener {
 
 }
 const contactForm =
+
+    document.getElementById(
+
+        "contactForm"
+    );
+    if (contactForm) {
+    contactForm.addEventListener(
+        "submit",
+        function (e) {
+            e.preventDefault();
+            let valid = true;
+            const name =
+                document.getElementById(
+                  "name"
+                );
+            const email =
+                document.getElementById(
+                    "email"
+                );
+            const favoriteShow =
+                document.getElementById(
+                    "favoriteShow"
+                );
             document.getElementById(
-                "contactForm"
-            );
-        if (contactForm) {
-            contactForm.addEventListener(
-                "submit",
-                function (e) {
-                    e.preventDefault();
-                    let valid = true;
-                    const name =
-                        document.getElementById(
-                            "name"
-                        );
-                    const email =
-                        document.getElementById(
-                            "email"
-                        );
-                    const favoriteShow =
-                        document.getElementById(
-                            "favoriteShow"
-                        );
-                         document.getElementById(
-                        "nameError"
-                    ).textContent = "";
-                    document.getElementById(
-                        "emailError"
-                    ).textContent = "";
-                    document.getElementById(
-                        "showError"
-                    ).textContent = "";
-                     if (
-                        name.value.trim().length < 2
-                    ) {
+                "nameError"
 
-                        document.getElementById(
-                            "nameError"
-                        ).textContent =
-                            "Name must be at least 2 characters.";
+            ).textContent = "";
 
-                        valid = false;
-                    }
-                    if (
-                        !email.value.includes("@")
-                    ) {
+            document.getElementById(
+                "emailError"
+            ).textContent = "";
 
-                        document.getElementById(
-                            "emailError"
-                        ).textContent =
-                            "Please enter a valid email.";
+            document.getElementById(
+                "showError"
+            ).textContent = "";
 
-                        valid = false;
-                    }
+            if (
+                name.value.trim().length < 2
+            ) {
+              document.getElementById(
+                    "nameError"
 
-                    if (
-                        favoriteShow.value.trim() === ""
-                    ) {
+                ).textContent =
+                    "Name must be at least 2 characters.";
+                valid = false;
+            }
+            if (
 
-                        document.getElementById(
-                            "showError"
-                        ).textContent =
-                            "Favorite show is required.";
+               !email.value.includes("@")
+            ) {
+                document.getElementById(
+                    "emailError"
+                ).textContent =
+                    "Please enter a valid email.";
+                valid = false;
+            }
+            if (
+                favoriteShow.value.trim() === ""
+            ) {
+                document.getElementById(
+                    "showError"
 
-                        valid = false;
-                    
+                ).textContent =
+                    "Favorite show is required.";
+                valid = false;
+            }
+            
+            let text;
+
+            if (valid) {
+                text =
+                    "Form submitted successfully!";
+            } else {
+                text =
+                    "Input not valid";
+            }
+            document.getElementById(
+                "formStatus"
+            ).textContent = text;
+
+        } 
+
+    ); 
+
+} 
