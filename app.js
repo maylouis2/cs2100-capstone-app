@@ -46,6 +46,22 @@ async function displayShows(tvsync) {
 document.addEventListener {
 
 }
+
+function displaySearchResults(shows) {
+
+    const container =
+        document.getElementById("searchResults");
+    if (!container) return;
+    container.innerHTML = "";
+    if (shows.length === 0) {
+        container.innerHTML =
+        "<p>No shows found.</p>";
+        return;
+    }
+
+
+
+
 async function filterShows() {
     const searchText =
         document.getElementById("searchBar").value;
@@ -75,6 +91,11 @@ async function filterShows() {
                 image
             );
         });
+    
+    } catch (error) {
+       console.error(error);
+    }
+}
      
 
 
