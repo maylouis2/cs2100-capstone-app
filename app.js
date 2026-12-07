@@ -1,4 +1,5 @@
 //data modeling
+console.log("app.js loading");
 class Show {
     constructor(id,name, genres, rating, image) {
         this.id = id;
@@ -10,9 +11,34 @@ class Show {
 }
 let tvsync = [];
 
-console.log("app.js loading");
+async function displayShows(tvsync) {
+    try {
+        const response = 
+        await fetch("https://api.tvmaze.com/search/shows?q=shows")
+
+        const data = await response.json();
+
+        tvsync = data.map(item => 
+            let image; 
+            if(item.image) {
+                image = item.image.medium;
+            } else {
+                image = "";
+            }
+             return new Show(
+                item.id,
+                item.name,
+                item.genres,
+                item.rating.average || 0,
+                item.image
+            );
+    });
+
+    displayLatestShows()
+
+
 //fetch() api
-fetch("https://api.tvmaze.com/search/shows?q=all")
+
 .then(response => response.json())
 .then(data => {
    tvsync = data;
@@ -20,31 +46,6 @@ fetch("https://api.tvmaze.com/search/shows?q=all")
 })
 .catch(error => console.error(error));
 
-function displayShow(tvsync) {
-      let collection =
-        document.getElementById("showFeature");
-    if (!collection) {
-        return;
-    }
-    collection.innerHTML = "";
-    let fragment =
-        document.createDocumentFragment();
-
-    for (let item of shows){
-        let show = 
-        new Show(
-                item.show.id,
-                item.show.name,
-                item.show.genres,
-                item.show.rating,
-                item.show.image
-            );
-        let card =
-            document.createElement("section");
-      
-
-
-    }
 
 
 
